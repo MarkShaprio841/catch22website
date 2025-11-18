@@ -185,6 +185,54 @@ body {
     font-style: italic;
 }
 
+/* Metrics Styling */
+.metrics {
+    background-color: var(--primary-color);
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    padding: 15px;
+    margin-bottom: 20px;
+}
+
+.metrics h3 {
+    color: var(--accent-color);
+    margin-top: 0;
+}
+
+.metric {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.metric-label {
+    width: 200px;
+    flex-shrink: 0;
+}
+
+.metric-bar-container {
+    flex-grow: 1;
+    height: 20px;
+    background-color: var(--primary-color);
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.metric-bar {
+    height: 100%;
+    background-color: var(--accent-color);
+    width: 0%;
+    transition: width 0.5s ease-in-out;
+}
+
+.metric-value {
+    width: 50px;
+    text-align: right;
+    flex-shrink: 0;
+}
+
+
 /* Responsive Design */
 @media (max-width: 768px) {
     .container {

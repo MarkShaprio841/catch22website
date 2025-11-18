@@ -32,7 +32,12 @@ const characters = [
             { quote: '"The enemy is anybody who\'s going to get you killed, no matter which side he\'s on."', source: 'Chapter 12' },
             { quote: '"Let somebody else get killed."', source: 'Chapter 1' }
         ],
-        missions: ['Mission over Avignon', 'Hospital rotations', 'Pianosa']
+        missions: ['Mission over Avignon', 'Hospital rotations', 'Pianosa'],
+        metrics: {
+            obedience: 10,
+            survival: 95,
+            faith: 5
+        }
     },
     {
         name: 'Milo Minderbinder',
@@ -67,7 +72,12 @@ const characters = [
             { quote: '"What\'s good for M&M Enterprises is good for the country."', source: 'Chapter 24' },
             { quote: '"I\'m a syndicate. I\'m a cartel."', source: 'Chapter 24' }
         ],
-        missions: ['Syndicate expansion', 'Trading with the enemy', 'Bombing of Orvieto']
+        missions: ['Syndicate expansion', 'Trading with the enemy', 'Bombing of Orvieto'],
+        metrics: {
+            obedience: 40,
+            survival: 80,
+            faith: 100 // Faith in the system of profit
+        }
     },
     {
         name: 'Major Major Major Major',
@@ -102,7 +112,12 @@ const characters = [
             { quote: '"He was a militant idealist who crusaded zealously for peace, decency, justice, and the other things that were no good."', source: 'Chapter 9' },
             { quote: '"From now on, I\'m thinking of myself as Major --- de Coverley."', source: 'Chapter 9' }
         ],
-        missions: ['Squadron command', 'Bureaucratic absurdity', 'Isolation']
+        missions: ['Squadron command', 'Bureaucratic absurdity', 'Isolation'],
+        metrics: {
+            obedience: 80,
+            survival: 20,
+            faith: 10
+        }
     }
 ];
 
@@ -112,6 +127,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const statusPill = document.getElementById('status-pill');
     const dogTagSection = document.getElementById('dog-tag');
     const profileSection = document.getElementById('profile');
+    const metricsSection = document.getElementById('metrics');
     const incidentsSection = document.getElementById('incidents');
 
     function populateRoster() {
@@ -153,7 +169,35 @@ document.addEventListener('DOMContentLoaded', () => {
 
         updateDogTag(character.dogTag);
         updateProfile(character.profile);
+        updateMetrics(character.metrics);
         updateIncidents(character);
+    }
+
+    function updateMetrics(metrics) {
+        metricsSection.innerHTML = `
+            <h3>OPERATIONAL METRICS</h3>
+            <div class="metric">
+                <span class="metric-label">Obedience to Command</span>
+                <div class="metric-bar-container">
+                    <div class="metric-bar" style="width: ${metrics.obedience}%"></div>
+                </div>
+                <span class="metric-value">${metrics.obedience}%</span>
+            </div>
+            <div class="metric">
+                <span class="metric-label">Survival Instinct</span>
+                <div class="metric-bar-container">
+                    <div class="metric-bar" style="width: ${metrics.survival}%"></div>
+                </div>
+                <span class="metric-value">${metrics.survival}%</span>
+            </div>
+            <div class="metric">
+                <span class="metric-label">Faith in the System</span>
+                <div class="metric-bar-container">
+                    <div class="metric-bar" style="width: ${metrics.faith}%"></div>
+                </div>
+                <span class="metric-value">${metrics.faith}%</span>
+            </div>
+        `;
     }
 
     function updateDogTag(dogTag) {
