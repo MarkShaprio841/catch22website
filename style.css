@@ -1,0 +1,211 @@
+:root {
+    --primary-color: #0d1a26;
+    --secondary-color: #1a2938;
+    --accent-color: #00f7ff;
+    --text-color: #cdd8e0;
+    --border-color: #334d66;
+    --glow-color: rgba(0, 247, 255, 0.2);
+}
+
+body {
+    background-color: var(--primary-color);
+    color: var(--text-color);
+    font-family: 'Courier New', Courier, monospace;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.container {
+    background-color: var(--secondary-color);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    box-shadow: 0 0 20px var(--glow-color);
+    display: flex;
+    width: 100%;
+    max-width: 1200px;
+    overflow: hidden;
+}
+
+.sidebar {
+    background-color: var(--primary-color);
+    border-right: 1px solid var(--border-color);
+    width: 300px;
+    padding: 20px;
+    flex-shrink: 0;
+}
+
+.sidebar-header {
+    margin-bottom: 20px;
+}
+
+.sidebar-header h2 {
+    font-size: 1.2em;
+    color: var(--accent-color);
+    margin: 0;
+}
+
+.sidebar-header p {
+    margin: 5px 0 0;
+    font-size: 0.8em;
+}
+
+.roster h3 {
+    font-size: 1em;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 10px;
+}
+
+#roster-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    max-height: 60vh;
+    overflow-y: auto;
+}
+
+#roster-list li {
+    padding: 10px;
+    cursor: pointer;
+    border-bottom: 1px solid var(--border-color);
+    transition: background-color 0.3s;
+}
+
+#roster-list li:hover, #roster-list li.active {
+    background-color: var(--secondary-color);
+    color: var(--accent-color);
+}
+
+.main-content {
+    padding: 20px;
+    flex-grow: 1;
+}
+
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+.main-header h1 {
+    font-size: 1.5em;
+    margin: 0;
+}
+
+.main-header p {
+    margin: 0;
+    font-size: 0.9em;
+}
+
+.status-pill {
+    background-color: var(--accent-color);
+    color: var(--primary-color);
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 0.8em;
+    font-weight: bold;
+}
+
+/* Dog Tag Styling */
+.dog-tag {
+    background-color: var(--primary-color);
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    padding: 15px;
+    margin-bottom: 20px;
+    display: inline-block;
+    gap: 20px;
+}
+
+.dog-tag-front, .dog-tag-back {
+    width: 45%;
+    display: inline-block;
+    vertical-align: top;
+}
+
+.dog-tag-back {
+    margin: 2%;
+}
+
+.dog-tag h4 {
+    color: var(--accent-color);
+    margin-top: 0;
+}
+
+.dog-tag p {
+    font-family: 'Courier New', Courier, monospace;
+    margin: 5px 0;
+}
+
+/* Profile Styling */
+.profile .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.profile .tags span {
+    background-color: var(--border-color);
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 0.8em;
+}
+
+/* Incidents Styling */
+.incidents .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.incidents .tags span {
+    background-color: var(--border-color);
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 0.8em;
+}
+
+.incidents ul {
+    list-style: disc;
+    padding-left: 20px;
+}
+
+.incidents blockquote {
+    border-left: 3px solid var(--accent-color);
+    padding-left: 15px;
+    margin-left: 0;
+    font-style: italic;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    #roster-list {
+        display: flex;
+        overflow-x: auto;
+        white-space: nowrap;
+        max-height: none;
+    }
+
+    #roster-list li {
+        border-right: 1px solid var(--border-color);
+        border-bottom: none;
+    }
+}
