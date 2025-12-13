@@ -134,6 +134,9 @@ document.addEventListener('DOMContentLoaded', () => {
         characters.forEach((character, index) => {
             const li = document.createElement('li');
             li.setAttribute('data-index', index);
+            li.setAttribute('tabindex', '0');
+            li.setAttribute('role', 'button');
+            li.setAttribute('aria-pressed', 'false');
             li.innerHTML = `
                 <strong>${character.name}</strong>
                 <br>
@@ -142,6 +145,13 @@ document.addEventListener('DOMContentLoaded', () => {
             rosterList.appendChild(li);
         });
     }
+
+    rosterList.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            event.target.click();
+        }
+    });
 
     rosterList.addEventListener('click', (event) => {
         const target = event.target.closest('li');
@@ -154,10 +164,15 @@ document.addEventListener('DOMContentLoaded', () => {
     function selectCharacter(index) {
         // Remove active class from all items
         const rosterItems = rosterList.querySelectorAll('li');
-        rosterItems.forEach(item => item.classList.remove('active'));
+        rosterItems.forEach(item => {
+            item.classList.remove('active');
+            item.setAttribute('aria-pressed', 'false');
+        });
 
         // Add active class to the selected item
-        rosterItems[index].classList.add('active');
+        const selectedItem = rosterItems[index];
+        selectedItem.classList.add('active');
+        selectedItem.setAttribute('aria-pressed', 'true');
 
         const character = characters[index];
         updateMainContent(character);
