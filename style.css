@@ -71,12 +71,18 @@ body {
     padding: 10px;
     cursor: pointer;
     border-bottom: 1px solid var(--border-color);
-    transition: background-color 0.3s;
+    border-left: 3px solid transparent;
+    transition: background-color 0.3s, border-left-color 0.3s;
 }
 
-#roster-list li:hover, #roster-list li.active {
+#roster-list li:hover, #roster-list li.active, #roster-list li:focus-visible {
     background-color: var(--secondary-color);
     color: var(--accent-color);
+    outline: none;
+}
+
+#roster-list li:focus-visible {
+    border-left-color: var(--accent-color);
 }
 
 .main-content {
