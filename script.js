@@ -134,6 +134,8 @@ document.addEventListener('DOMContentLoaded', () => {
         characters.forEach((character, index) => {
             const li = document.createElement('li');
             li.setAttribute('data-index', index);
+            li.setAttribute('tabindex', '0');
+            li.setAttribute('role', 'button');
             li.innerHTML = `
                 <strong>${character.name}</strong>
                 <br>
@@ -143,11 +145,23 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    rosterList.addEventListener('click', (event) => {
-        const target = event.target.closest('li');
+    function handleSelection(target) {
         if (target) {
             const index = target.getAttribute('data-index');
             selectCharacter(index);
+        }
+    }
+
+    rosterList.addEventListener('click', (event) => {
+        const target = event.target.closest('li');
+        handleSelection(target);
+    });
+
+    rosterList.addEventListener('keydown', (event) => {
+        const target = event.target.closest('li');
+        if (event.key === 'Enter' || event.key === ' ') {
+            if (event.key === ' ') event.preventDefault(); // Prevent scrolling
+            handleSelection(target);
         }
     });
 
