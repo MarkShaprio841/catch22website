@@ -74,9 +74,15 @@ body {
     transition: background-color 0.3s;
 }
 
-#roster-list li:hover, #roster-list li.active {
+#roster-list li:hover, #roster-list li:focus-visible, #roster-list li.active {
     background-color: var(--secondary-color);
     color: var(--accent-color);
+    outline: none; /* Rely on background color change, or add specific outline if needed */
+}
+
+#roster-list li:focus-visible {
+    border-left: 4px solid var(--accent-color);
+    padding-left: 6px; /* Adjust padding to account for border */
 }
 
 .main-content {
