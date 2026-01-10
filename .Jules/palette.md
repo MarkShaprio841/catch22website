@@ -1,0 +1,3 @@
+## 2024-05-22 - Implementing ARIA Listbox Pattern in Vanilla JS
+**Learning:** Adding full keyboard support (Arrow keys, Enter/Space) alongside ARIA roles (`listbox`, `option`) significantly improves usability for keyboard users without requiring complex frameworks. The "roving tabindex" technique (tabindex="0" for active, "-1" for others) is essential for this pattern to work natively with the browser's focus management.
+**Action:** When creating custom list-based components in the future, always implement the roving tabindex pattern and ensure arrow key navigation is handled manually to match standard desktop application behavior.
