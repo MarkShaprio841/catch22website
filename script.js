@@ -131,9 +131,16 @@ document.addEventListener('DOMContentLoaded', () => {
     const incidentsSection = document.getElementById('incidents');
 
     function populateRoster() {
+        rosterList.setAttribute('role', 'listbox');
+        rosterList.setAttribute('aria-label', 'Character Roster');
+
         characters.forEach((character, index) => {
             const li = document.createElement('li');
             li.setAttribute('data-index', index);
+            li.setAttribute('role', 'option');
+            li.setAttribute('aria-selected', 'false');
+            li.tabIndex = index === 0 ? 0 : -1;
+
             li.innerHTML = `
                 <strong>${character.name}</strong>
                 <br>
@@ -146,18 +153,53 @@ document.addEventListener('DOMContentLoaded', () => {
     rosterList.addEventListener('click', (event) => {
         const target = event.target.closest('li');
         if (target) {
-            const index = target.getAttribute('data-index');
+            const index = Number(target.getAttribute('data-index'));
             selectCharacter(index);
         }
     });
 
+    rosterList.addEventListener('keydown', (e) => {
+        const items = rosterList.querySelectorAll('li');
+        const activeItem = document.activeElement;
+        const index = Array.from(items).indexOf(activeItem);
+
+        if (index === -1) return;
+
+        if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            const nextIndex = (index + 1) % items.length;
+            activateItemFocus(items, nextIndex);
+        } else if (e.key === 'ArrowUp') {
+            e.preventDefault();
+            const prevIndex = (index - 1 + items.length) % items.length;
+            activateItemFocus(items, prevIndex);
+        } else if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            selectCharacter(index);
+        }
+    });
+
+    function activateItemFocus(items, index) {
+        items.forEach(item => item.tabIndex = -1);
+        items[index].tabIndex = 0;
+        items[index].focus();
+    }
+
     function selectCharacter(index) {
         // Remove active class from all items
         const rosterItems = rosterList.querySelectorAll('li');
-        rosterItems.forEach(item => item.classList.remove('active'));
+        rosterItems.forEach(item => {
+            item.classList.remove('active');
+            item.setAttribute('aria-selected', 'false');
+            item.tabIndex = -1;
+        });
 
         // Add active class to the selected item
-        rosterItems[index].classList.add('active');
+        const selectedItem = rosterItems[index];
+        selectedItem.classList.add('active');
+        selectedItem.setAttribute('aria-selected', 'true');
+        selectedItem.tabIndex = 0;
+        selectedItem.focus();
 
         const character = characters[index];
         updateMainContent(character);

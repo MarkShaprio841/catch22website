@@ -1,0 +1,3 @@
+## 2026-01-11 - Catch-22 Roster Access Pattern
+**Learning:** The roster list required the ARIA Listbox pattern (roles `listbox`/`option`) plus "roving tabindex" to properly support keyboard navigation (Arrows/Enter/Space). Standard `tabindex="0"` on all items would clutter the tab order.
+**Action:** When implementing list-based selection widgets, always use `role="listbox"` with `aria-selected` and manage focus via arrow keys to keep the tab sequence clean.
