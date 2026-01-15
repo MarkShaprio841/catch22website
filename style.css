@@ -79,6 +79,13 @@ body {
     color: var(--accent-color);
 }
 
+#roster-list li:focus-visible {
+    outline: none;
+    box-shadow: inset 0 0 0 2px var(--accent-color);
+    background-color: var(--secondary-color);
+    color: var(--accent-color);
+}
+
 .main-content {
     padding: 20px;
     flex-grow: 1;
