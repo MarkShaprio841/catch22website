@@ -134,6 +134,9 @@ document.addEventListener('DOMContentLoaded', () => {
         characters.forEach((character, index) => {
             const li = document.createElement('li');
             li.setAttribute('data-index', index);
+            li.setAttribute('role', 'option');
+            li.setAttribute('aria-selected', 'false');
+            li.setAttribute('tabindex', index === 0 ? '0' : '-1');
             li.innerHTML = `
                 <strong>${character.name}</strong>
                 <br>
@@ -143,10 +146,47 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // Keyboard Navigation
+    rosterList.addEventListener('keydown', (event) => {
+        const currentFocus = document.activeElement;
+        if (!currentFocus || !rosterList.contains(currentFocus)) return;
+
+        const items = Array.from(rosterList.querySelectorAll('li'));
+        const index = items.indexOf(currentFocus);
+
+        let newIndex = index;
+
+        if (event.key === 'ArrowDown') {
+            newIndex = Math.min(index + 1, items.length - 1);
+            event.preventDefault();
+        } else if (event.key === 'ArrowUp') {
+            newIndex = Math.max(index - 1, 0);
+            event.preventDefault();
+        } else if (event.key === 'Enter' || event.key === ' ') {
+            selectCharacter(index);
+            event.preventDefault();
+            return;
+        } else {
+            return;
+        }
+
+        if (newIndex !== index) {
+            items[index].setAttribute('tabindex', '-1');
+            items[newIndex].setAttribute('tabindex', '0');
+            items[newIndex].focus();
+        }
+    });
+
     rosterList.addEventListener('click', (event) => {
         const target = event.target.closest('li');
         if (target) {
-            const index = target.getAttribute('data-index');
+            const index = Number(target.getAttribute('data-index'));
+
+            // Update tabindex focus to clicked item
+            const items = rosterList.querySelectorAll('li');
+            items.forEach(item => item.setAttribute('tabindex', '-1'));
+            target.setAttribute('tabindex', '0');
+
             selectCharacter(index);
         }
     });
@@ -154,10 +194,14 @@ document.addEventListener('DOMContentLoaded', () => {
     function selectCharacter(index) {
         // Remove active class from all items
         const rosterItems = rosterList.querySelectorAll('li');
-        rosterItems.forEach(item => item.classList.remove('active'));
+        rosterItems.forEach(item => {
+            item.classList.remove('active');
+            item.setAttribute('aria-selected', 'false');
+        });
 
         // Add active class to the selected item
         rosterItems[index].classList.add('active');
+        rosterItems[index].setAttribute('aria-selected', 'true');
 
         const character = characters[index];
         updateMainContent(character);
