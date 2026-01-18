@@ -131,9 +131,13 @@ document.addEventListener('DOMContentLoaded', () => {
     const incidentsSection = document.getElementById('incidents');
 
     function populateRoster() {
+        rosterList.setAttribute('role', 'listbox');
         characters.forEach((character, index) => {
             const li = document.createElement('li');
             li.setAttribute('data-index', index);
+            li.setAttribute('role', 'option');
+            li.setAttribute('aria-selected', 'false');
+            li.tabIndex = 0;
             li.innerHTML = `
                 <strong>${character.name}</strong>
                 <br>
@@ -151,13 +155,36 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
+    rosterList.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            const target = e.target.closest('li');
+            if (target) {
+                selectCharacter(target.getAttribute('data-index'));
+            }
+        } else if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            const next = e.target.nextElementSibling || rosterList.firstElementChild;
+            if (next) next.focus();
+        } else if (e.key === 'ArrowUp') {
+            e.preventDefault();
+            const prev = e.target.previousElementSibling || rosterList.lastElementChild;
+            if (prev) prev.focus();
+        }
+    });
+
     function selectCharacter(index) {
         // Remove active class from all items
         const rosterItems = rosterList.querySelectorAll('li');
-        rosterItems.forEach(item => item.classList.remove('active'));
+        rosterItems.forEach(item => {
+            item.classList.remove('active');
+            item.setAttribute('aria-selected', 'false');
+        });
 
         // Add active class to the selected item
-        rosterItems[index].classList.add('active');
+        const selected = rosterItems[index];
+        selected.classList.add('active');
+        selected.setAttribute('aria-selected', 'true');
 
         const character = characters[index];
         updateMainContent(character);
