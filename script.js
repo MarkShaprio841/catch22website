@@ -131,9 +131,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const incidentsSection = document.getElementById('incidents');
 
     function populateRoster() {
+        rosterList.setAttribute('role', 'listbox');
         characters.forEach((character, index) => {
             const li = document.createElement('li');
             li.setAttribute('data-index', index);
+            li.setAttribute('role', 'option');
+            li.setAttribute('tabindex', '0');
             li.innerHTML = `
                 <strong>${character.name}</strong>
                 <br>
@@ -151,13 +154,43 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
+    rosterList.addEventListener('keydown', (event) => {
+        const target = event.target.closest('li');
+        if (!target) return;
+
+        const index = parseInt(target.getAttribute('data-index'), 10);
+
+        switch (event.key) {
+            case 'ArrowDown':
+                event.preventDefault();
+                const next = rosterList.children[index + 1];
+                if (next) next.focus();
+                break;
+            case 'ArrowUp':
+                event.preventDefault();
+                const prev = rosterList.children[index - 1];
+                if (prev) prev.focus();
+                break;
+            case 'Enter':
+            case ' ':
+                event.preventDefault();
+                selectCharacter(index);
+                break;
+        }
+    });
+
     function selectCharacter(index) {
         // Remove active class from all items
         const rosterItems = rosterList.querySelectorAll('li');
-        rosterItems.forEach(item => item.classList.remove('active'));
+        rosterItems.forEach(item => {
+            item.classList.remove('active');
+            item.setAttribute('aria-selected', 'false');
+        });
 
         // Add active class to the selected item
-        rosterItems[index].classList.add('active');
+        const selectedItem = rosterItems[index];
+        selectedItem.classList.add('active');
+        selectedItem.setAttribute('aria-selected', 'true');
 
         const character = characters[index];
         updateMainContent(character);
