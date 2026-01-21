@@ -134,6 +134,9 @@ document.addEventListener('DOMContentLoaded', () => {
         characters.forEach((character, index) => {
             const li = document.createElement('li');
             li.setAttribute('data-index', index);
+            li.setAttribute('role', 'option');
+            li.setAttribute('tabindex', '0');
+            li.setAttribute('aria-selected', 'false');
             li.innerHTML = `
                 <strong>${character.name}</strong>
                 <br>
@@ -141,6 +144,40 @@ document.addEventListener('DOMContentLoaded', () => {
             `;
             rosterList.appendChild(li);
         });
+    }
+
+    rosterList.addEventListener('keydown', (event) => {
+        const target = event.target.closest('li');
+        if (!target) return;
+
+        const index = parseInt(target.getAttribute('data-index'));
+        const totalItems = characters.length;
+        let newIndex;
+
+        switch (event.key) {
+            case 'ArrowDown':
+                event.preventDefault();
+                newIndex = (index + 1) % totalItems;
+                focusItem(newIndex);
+                break;
+            case 'ArrowUp':
+                event.preventDefault();
+                newIndex = (index - 1 + totalItems) % totalItems;
+                focusItem(newIndex);
+                break;
+            case 'Enter':
+            case ' ':
+                event.preventDefault();
+                selectCharacter(index);
+                break;
+        }
+    });
+
+    function focusItem(index) {
+        const rosterItems = rosterList.querySelectorAll('li');
+        if (rosterItems[index]) {
+            rosterItems[index].focus();
+        }
     }
 
     rosterList.addEventListener('click', (event) => {
@@ -154,10 +191,14 @@ document.addEventListener('DOMContentLoaded', () => {
     function selectCharacter(index) {
         // Remove active class from all items
         const rosterItems = rosterList.querySelectorAll('li');
-        rosterItems.forEach(item => item.classList.remove('active'));
+        rosterItems.forEach(item => {
+            item.classList.remove('active');
+            item.setAttribute('aria-selected', 'false');
+        });
 
         // Add active class to the selected item
         rosterItems[index].classList.add('active');
+        rosterItems[index].setAttribute('aria-selected', 'true');
 
         const character = characters[index];
         updateMainContent(character);
